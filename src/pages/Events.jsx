@@ -36,6 +36,12 @@ function Events() {
         description="The world's largest Gingerbread Town."
         bgColor="bg-green-100"
       />
+      <EventCard
+        onEdit={() => console.log("edit")}
+        onDelete={() => console.log("delete")}
+        onDownload={() => console.log("download")}
+      />
+
     </div>
   );
 }
