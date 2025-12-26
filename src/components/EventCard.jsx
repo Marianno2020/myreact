@@ -1,8 +1,9 @@
-function EventCard({ date, time, title, description, bgColor, buttonDark }) {
+import { Edit2, Trash2, DownloadCloud } from "lucide-react";
+
+function EventCard({ date, time, title, description, bgColor }) {
   return (
     <div className="flex items-center justify-between bg-white rounded-xl shadow-sm p-4 mb-4">
       
-      {/* Date */}
       <div className={`w-24 text-center rounded-lg p-3 ${bgColor}`}>
         <p className="text-xs font-semibold uppercase text-gray-600">
           {date}
@@ -12,7 +13,6 @@ function EventCard({ date, time, title, description, bgColor, buttonDark }) {
         </p>
       </div>
 
-      {/* Content */}
       <div className="flex-1 px-5">
         <h3 className="text-lg font-semibold text-gray-900">
           {title}
@@ -22,16 +22,18 @@ function EventCard({ date, time, title, description, bgColor, buttonDark }) {
         </p>
       </div>
 
-      {/* Button */}
-      <button
-        className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm
-        ${buttonDark 
-          ? "bg-black text-white" 
-          : "text-gray-600 hover:bg-gray-100"}`}
-      >
-        +
-        Add to calendar
-      </button>
+      <div className="flex items-center gap-3">
+        <button className="p-2 rounded-lg text-blue-600 hover:bg-blue-100" title="Éditer">
+          <Edit2 size={20} />
+        </button>
+        <button className="p-2 rounded-lg text-red-600 hover:bg-red-100" title="Supprimer">
+          <Trash2 size={20} />
+        </button>
+        <button className="p-2 rounded-lg text-green-600 hover:bg-green-100" title="Télécharger">
+          <DownloadCloud size={20} />
+        </button>
+      </div>
+
     </div>
   );
 }
