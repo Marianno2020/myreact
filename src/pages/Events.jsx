@@ -19,7 +19,6 @@ function Events() {
         title="Wool week"
         description="ULLVEKA 2021 will be held for the eighth time."
         bgColor="bg-pink-100"
-        buttonDark
       />
 
       <EventCard
