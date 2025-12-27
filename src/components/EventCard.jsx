@@ -6,13 +6,11 @@ function EventCard({
   time,
   title,
   description,
-  bgColor,
   onEdit,
   onDelete,
-  onDownload,
 }) {
   const [isHover, setIsHover] = useState(false);
-
+  const [bgColor, setBgColor] = useState("bg-blue-100");
 
   return (
     <div
@@ -62,7 +60,10 @@ function EventCard({
           </button>
 
           <button
-            onClick={onDownload}
+            onClick={ ()=> {
+              console.log("test down")
+              setBgColor("bg-pink-100")}
+            }
             className="p-2 rounded-lg text-green-600 hover:bg-green-100"
             title="Télécharger"
           >
