@@ -11,6 +11,9 @@ function Events() {
         title="Bergen International Film Festival"
         description="Films from all over the world gather all film enthusiasts."
         bgColor="bg-blue-100"
+        onEdit={() => console.log("edit")}
+        onDelete={() => console.log("delete")}
+        onDownload={() => console.log("download")}
       />
 
       <EventCard
@@ -18,7 +21,10 @@ function Events() {
         time="10:00"
         title="Wool week"
         description="ULLVEKA 2021 will be held for the eighth time."
-        bgColor="bg-pink-100"
+        bgColor="bg-blue-100"
+        onEdit={() => console.log("edit")}
+        onDelete={() => console.log("delete")}
+        onDownload={() => console.log("download")}
       />
 
       <EventCard
@@ -26,7 +32,10 @@ function Events() {
         time="19:00"
         title="Light park at Bergenhus Fortress"
         description="LUMAGICA - a magical experience for young and old."
-        bgColor="bg-orange-100"
+        bgColor="bg-blue-100"
+        onEdit={() => console.log("edit")}
+        onDelete={() => console.log("delete")}
+        onDownload={() => console.log("download")}
       />
 
       <EventCard
@@ -34,9 +43,7 @@ function Events() {
         time="10:00"
         title="Gingerbread City 2021"
         description="The world's largest Gingerbread Town."
-        bgColor="bg-green-100"
-      />
-      <EventCard
+        bgColor="bg-blue-100"
         onEdit={() => console.log("edit")}
         onDelete={() => console.log("delete")}
         onDownload={() => console.log("download")}

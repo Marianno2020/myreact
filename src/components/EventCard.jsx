@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Edit2, Trash2, DownloadCloud } from "lucide-react";
 
 function EventCard({
@@ -12,6 +12,7 @@ function EventCard({
   onDownload,
 }) {
   const [isHover, setIsHover] = useState(false);
+
 
   return (
     <div
