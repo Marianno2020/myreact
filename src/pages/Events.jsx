@@ -1,55 +1,82 @@
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
-// import { Data } from "../data/datas.js";
+import Pagination from "../components/Pagination";
 
 function Events() {
-  const [downEvents, setDownEvents] = useState([]);
+  const [events, setEvents] = useState([]);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [loading, setLoading] = useState(false);
 
+  const limit = 3;
+
+  // 🔹 Simulation "download" (local)
   const handleDownload = (id) => {
-    console.log("id:", id);
-
-    setDownEvents((p) =>
-      p.map((event) =>
-        event.id === id
-          ? {
-              ...event,
-              iscompleted: 1,
-            }
-          : event
+    setEvents((prev) =>
+      prev.map((event) =>
+        event.id === id ? { ...event, iscompleted: 1 } : event
       )
     );
   };
 
+  // 🔹 Fetch paginé
+  const fetchEvents = async () => {
+    try {
+      setLoading(true);
+      const res = await fetch(
+        `http://localhost:3000/api/todos?page=${page}&limit=${limit}`
+      );
+      const data = await res.json();
 
-useEffect(() => {
-    fetch("http://localhost:3000/api/todos")
-    .then(response=>response.json())
-    .then(data => {
-setDownEvents(data)
-    }).catch(err => {
-console.log(err)
-    })
-  }, [])
-  
+      setEvents(data.data);           // 👈 données
+      setTotalPages(data.totalPages); // 👈 pagination
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchEvents();
+  }, [page]);
 
   return (
     <div className="min-h-screen bg-gray-100 p-10">
       <h1 className="text-2xl font-bold mb-6">Events</h1>
 
-      {downEvents.map((d) => (
+      {/* Loading */}
+      {loading && (
+        <p className="text-center text-gray-500">Chargement...</p>
+      )}
 
-      <EventCard
-        key={d.id}
-        datetime={d.datetime}
-        title={d.title}
-        description={d.description}
-        iscompleted={d.iscompleted}
-        onEdit={() => console.log("edit", d.id)}
-        onDelete={() => console.log("delete", d.id)}
-        onDownload={() => handleDownload(d.id)}
-      />
+      {/* Events */}
+      {!loading && events.length === 0 && (
+        <p className="text-center text-gray-500">Aucun événement</p>
+      )}
 
+      {events.map((d) => (
+        <EventCard
+          key={d.id}
+          datetime={d.datetime}
+          title={d.title}
+          description={d.description}
+          iscompleted={d.iscompleted}
+          onEdit={() => console.log("edit", d.id)}
+          onDelete={() => console.log("delete", d.id)}
+          onDownload={() => handleDownload(d.id)}
+        />
       ))}
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <Pagination
+          page={page}
+          totalPages={totalPages}
+          onPrev={() => setPage((p) => p - 1)}
+          onNext={() => setPage((p) => p + 1)}
+        />
+      )}
     </div>
   );
 }
