@@ -7,6 +7,7 @@ function Events() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
 
   const limit = 3;
 
@@ -24,7 +25,7 @@ function Events() {
     try {
       setLoading(true);
       const res = await fetch(
-        `http://localhost:3000/api/todos?page=${page}&limit=${limit}`
+        `http://localhost:3000/api/todos?page=${page}&limit=${limit}&search=${search}`
       );
       const data = await res.json();
 
@@ -39,15 +40,26 @@ function Events() {
 
   useEffect(() => {
     fetchEvents();
-  }, [page]);
+  }, [page, search]);
 
   return (
     <div className="min-h-screen bg-gray-100 p-10">
       <h1 className="text-2xl font-bold mb-6">Events</h1>
 
+            {/* Search */}
+      <div className="mb-6">
+        <input
+          type="text"
+          placeholder="Rechercher..."
+          value={search}
+          onChange={(e) => { setSearch(e.target.value); setPage(1); }} // reset page
+          className="w-full p-2 rounded border border-gray-300"
+        />
+      </div>
+
       {/* Loading */}
       {loading && (
-        <p className="text-center text-gray-500">Chargement...</p>
+        <p className="text-center text-gray-500">Chargement Bro ...</p>
       )}
 
       {/* Events */}
