@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Edit2, Trash2, DownloadCloud } from "lucide-react";
+import { formatDateTime } from "../utils/date";
 
 function EventCard({
   datetime,
@@ -13,16 +14,8 @@ function EventCard({
   const [isHover, setIsHover] = useState(false);
   const bgColor = (iscompleted ===1) ?"bg-pink-100":"bg-blue-100"
 
-    // 🔹 Format date & heure
-  const dateObj = new Date(datetime);
-
-  const day = dateObj.getDate();
-  const month = dateObj.toLocaleString("fr-FR", { month: "short" });
-  const year = dateObj.getFullYear();
-  const time = dateObj.toLocaleTimeString("fr-FR", {
-    hour: "2-digit",
-    minute: "2-digit",
-   });
+    // Format date & heure
+  const { day, month, year, time } = formatDateTime(datetime);
 
   return (
     <div
