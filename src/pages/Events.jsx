@@ -12,6 +12,8 @@ function Events() {
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedTodo, setSelectedTodo] = useState(null);
+  const [mode, setMode] = useState("add");
 
 
   const limit = 3;
@@ -55,6 +57,38 @@ function Events() {
   };
 
 
+  const handleEdit = (todo) => {
+    setSelectedTodo(todo);
+    setMode("edit");
+    setIsModalOpen(true);
+  };
+
+
+  const handleSaveTodo = async (data) => {
+    if (mode === "add") {
+      await TodoService.createTodo(data);
+    } else {
+      await TodoService.updateTodo(selectedTodo.id, data);
+    }
+
+    setIsModalOpen(false);
+    setSelectedTodo(null);
+    fetchEvents();
+  };
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Voulez-vous vraiment supprimer cette Todo ?"
+    );
+
+    if (!confirmDelete) return;
+
+    await TodoService.deleteTodo(id);
+    fetchEvents(); // refresh liste
+  };
+
+
+
   return (
   <div className="min-h-screen bg-gray-100 p-10">
 
@@ -96,8 +130,14 @@ function Events() {
           title={d.title}
           description={d.description}
           iscompleted={d.iscompleted}
-          onEdit={() => console.log("edit", d.id)}
-          onDelete={() => console.log("delete", d.id)}
+          onEdit={() => {
+            console.log("edit", d.id)
+            handleEdit(d)
+          }}
+          onDelete={() => {
+            console.log("delete", d.id)
+            handleDelete(d.id)
+          }}
           onDownload={() => handleDownload(d.id)}
         />
       ))}
@@ -117,6 +157,17 @@ function Events() {
           onClose={() => setIsModalOpen(false)}
           onSave={handleAddTodo}
         />
+
+
+      <TodoModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onSave={handleSaveTodo}
+        todo={selectedTodo}
+        mode={mode}
+      />
+
+
     </div>
   );
 }

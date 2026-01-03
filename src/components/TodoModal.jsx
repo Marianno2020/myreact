@@ -1,56 +1,68 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-function TodoModal({ isOpen, onClose, onSave }) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+function TodoModal({ isOpen, onClose, onSave, todo, mode }) {
+  const [form, setForm] = useState({
+    title: "",
+    description: "",
+    datetime: "",
+  });
+
+  // Pré-remplir en mode EDIT
+  useEffect(() => {
+    if (mode === "edit" && todo) {
+      setForm({
+        title: todo.title,
+        description: todo.description,
+        datetime: todo.datetime.slice(0, 16),
+      });
+    }
+  }, [todo, mode]);
 
   if (!isOpen) return null;
 
   const handleSubmit = () => {
-    if (!title) return;
-
-    onSave({
-      title,
-      description,
-      datetime: new Date().toISOString(),
-      iscompleted: 0,
-    });
-
-    setTitle("");
-    setDescription("");
+    onSave(form);
   };
 
   return (
-    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl p-6 w-full max-w-md">
-        <h2 className="text-xl font-bold mb-4">➕ Ajouter un événement</h2>
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
+      <div className="bg-white p-6 rounded-xl w-full max-w-md">
+        <h2 className="text-xl font-bold mb-4">
+          {mode === "add" ? "Ajouter un événement" : "Modifier l’événement"}
+        </h2>
 
         <input
-          className="w-full border p-2 rounded mb-3"
+          type="datetime-local"
+          className="w-full mb-4 p-2 border rounded"
+          value={form.datetime}
+          onChange={(e) => setForm({ ...form, datetime: e.target.value })}
+        />
+
+        <input
+          className="w-full mb-3 p-2 border rounded"
           placeholder="Titre"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
+          value={form.title}
+          onChange={(e) => setForm({ ...form, title: e.target.value })}
         />
 
         <textarea
-          className="w-full border p-2 rounded mb-4"
+          className="w-full mb-3 p-2 border rounded"
           placeholder="Description"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          value={form.description}
+          onChange={(e) =>
+            setForm({ ...form, description: e.target.value })
+          }
         />
 
         <div className="flex justify-end gap-3">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 bg-gray-300 rounded"
-          >
+          <button onClick={onClose} className="px-4 py-2">
             Annuler
           </button>
           <button
             onClick={handleSubmit}
             className="px-4 py-2 bg-blue-600 text-white rounded"
           >
-            Ajouter
+            {mode === "add" ? "Ajouter" : "Modifier"}
           </button>
         </div>
       </div>
