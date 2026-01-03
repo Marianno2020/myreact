@@ -25,6 +25,7 @@ function EventCard({
       onMouseEnter={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >
+      
       {/* Date */}
       <div className={`w-24 text-center rounded-lg p-3 ${bgColor}`}>
         <p className="text-2xl font-bold text-gray-900">{day}</p>

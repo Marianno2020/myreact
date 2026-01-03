@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
 import Pagination from "../components/Pagination";
+import TodoModal from "../components/TodoModal";
+import AddButton from "../components/AddButton";
+import { TodoService } from "../services/TodoService";
 
 function Events() {
   const [events, setEvents] = useState([]);
@@ -8,6 +11,8 @@ function Events() {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
 
   const limit = 3;
 
@@ -42,17 +47,34 @@ function Events() {
     fetchEvents();
   }, [page, search]);
 
-  return (
-    <div className="min-h-screen bg-gray-100 p-10">
-      <h1 className="text-2xl font-bold mb-6">Events</h1>
 
-            {/* Search */}
-      <div className="mb-6">
+  const handleAddTodo = async (todo) => {
+    await TodoService.createTodo(todo);
+    setIsModalOpen(false);
+    fetchEvents(); // refresh liste
+  };
+
+
+  return (
+  <div className="min-h-screen bg-gray-100 p-10">
+
+    {/* HEADER */}
+    <div className="flex items-center justify-between mb-6">
+      <h1 className="text-2xl font-bold">Events</h1>
+
+        <AddButton onClick={() => setIsModalOpen(true)} />
+      </div>
+
+      {/* SEARCH */}
+      <div className="mb-4">
         <input
           type="text"
           placeholder="Rechercher..."
           value={search}
-          onChange={(e) => { setSearch(e.target.value); setPage(1); }} // reset page
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
           className="w-full p-2 rounded border border-gray-300"
         />
       </div>
@@ -89,6 +111,12 @@ function Events() {
           onNext={() => setPage((p) => p + 1)}
         />
       )}
+
+        <TodoModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          onSave={handleAddTodo}
+        />
     </div>
   );
 }
